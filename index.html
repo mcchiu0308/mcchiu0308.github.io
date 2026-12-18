@@ -624,6 +624,10 @@ setFilter('all');
     ]);
     const all = new Map();
     [...(byAuthor.results || []), ...(byDoi.results || [])].forEach(x => all.set(key(x.doi) || x.id, x.cited_by_count || 0));
+    // the bulk DOI filter can miss a freshly indexed record; look those up one by one
+    const missing = dois.filter(d => !all.has(d));
+    (await Promise.allSettled(missing.map(d => get(`https://api.openalex.org/works/doi:${d}?select=id,doi,cited_by_count`))))
+      .forEach(r => { if (r.status === 'fulfilled') all.set(key(r.value.doi) || r.value.id, r.value.cited_by_count || 0); });
     all.forEach((c, d) => document.querySelectorAll(`.cites[data-doi="${CSS.escape(d)}"]`).forEach(el => el.textContent = `Cited by ${c}`));
     const counts = [...all.values()].sort((x, y) => y - x);
     $('m-cites').textContent = counts.reduce((t, c) => t + c, 0);
