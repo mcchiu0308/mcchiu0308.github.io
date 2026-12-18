@@ -287,9 +287,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
         <div class="metrics">
           <h3>Citation metrics</h3>
           <dl>
-            <div><dt>Citations</dt><dd id="m-cites">117</dd></div>
+            <div><dt>Citations</dt><dd id="m-cites">120</dd></div>
             <div><dt>h-index</dt><dd id="m-h">7</dd></div>
-            <div><dt>Indexed works</dt><dd id="m-works">14</dd></div>
+            <div><dt>Indexed works</dt><dd id="m-works">15</dd></div>
           </dl>
           <p id="m-note">Source: <a href="https://openalex.org/A5113185835">OpenAlex</a> · as of 19 Dec 2026 · <a href="https://scholar.google.com/citations?user=h25fRjMAAAAJ">Google Scholar</a></p>
         </div>
@@ -547,7 +547,7 @@ const CITES = {
  '10.1016/j.mssp.2024.109256':22,'10.1016/j.matchar.2025.115285':17,'10.1016/j.surfcoat.2024.130828':16,
  '10.1016/j.msea.2025.149173':10,'10.1016/j.matlet.2024.137378':8,'10.1016/j.matchar.2025.115591':7,
  '10.1016/j.matlet.2024.136738':6,'10.1016/j.msea.2026.150343':5,'10.1007/s11837-025-08069-5':3,
- '10.1007/s11837-025-07960-5':2,'10.1007/s11837-026-08135-6':1
+ '10.1007/s11837-025-07960-5':2,'10.1007/s11837-026-08135-6':1,'10.1016/j.matlet.2025.139462':3
 };
 const OPENALEX_AUTHOR = 'A5113185835';
 
@@ -609,22 +609,27 @@ const setFilter = f => {
 };
 setFilter('all');
 
-/* citation counts: snapshot above, refreshed live from OpenAlex where the host allows it */
+/* citation counts: snapshot above, refreshed live from OpenAlex where the host allows it.
+   Every paper listed on this page is looked up by DOI, so a paper OpenAlex has not yet
+   attributed to the author profile still gets its count; totals are taken over the
+   union of the profile's works and the papers listed here. */
 (async () => {
   try {
-    const [a, w] = await Promise.all([
-      fetch(`https://api.openalex.org/authors/${OPENALEX_AUTHOR}?select=cited_by_count,works_count,summary_stats`).then(r => r.ok ? r.json() : Promise.reject()),
-      fetch(`https://api.openalex.org/works?filter=authorships.author.id:${OPENALEX_AUTHOR}&per-page=100&select=doi,cited_by_count`).then(r => r.ok ? r.json() : Promise.reject())
+    const key = d => (d || '').replace('https://doi.org/', '').toLowerCase();
+    const get = url => fetch(url).then(r => r.ok ? r.json() : Promise.reject(r.status));
+    const dois = PUBS.map(p => p.doi.toLowerCase());
+    const [byAuthor, byDoi] = await Promise.all([
+      get(`https://api.openalex.org/works?filter=authorships.author.id:${OPENALEX_AUTHOR}&per-page=100&select=id,doi,cited_by_count`),
+      get(`https://api.openalex.org/works?filter=doi:${dois.join('|')}&per-page=100&select=id,doi,cited_by_count`)
     ]);
-    $('m-cites').textContent = a.cited_by_count;
-    $('m-h').textContent = a.summary_stats?.h_index ?? $('m-h').textContent;
-    $('m-works').textContent = a.works_count;
-    (w.results || []).forEach(x => {
-      const d = (x.doi || '').replace('https://doi.org/', '').toLowerCase();
-      document.querySelectorAll(`.cites[data-doi="${CSS.escape(d)}"]`).forEach(el => el.textContent = `Cited by ${x.cited_by_count}`);
-    });
+    const all = new Map();
+    [...(byAuthor.results || []), ...(byDoi.results || [])].forEach(x => all.set(key(x.doi) || x.id, x.cited_by_count || 0));
+    all.forEach((c, d) => document.querySelectorAll(`.cites[data-doi="${CSS.escape(d)}"]`).forEach(el => el.textContent = `Cited by ${c}`));
+    const counts = [...all.values()].sort((x, y) => y - x);
+    $('m-cites').textContent = counts.reduce((t, c) => t + c, 0);
+    $('m-h').textContent = counts.filter((c, i) => c >= i + 1).length;
+    $('m-works').textContent = all.size;
     const now = new Date();
-    $('m-note').firstChild.textContent = 'Source: ';
     $('m-note').childNodes[2].textContent = ` · live, ${now.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})} · `;
   } catch (e) { /* keep the snapshot */ }
 })();
