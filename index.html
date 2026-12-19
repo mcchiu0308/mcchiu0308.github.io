@@ -70,6 +70,7 @@ section{padding:72px 0;border-bottom:1px solid var(--border-hairline)}
 .metrics dd{margin:0;font-family:var(--serif);font-size:30px;line-height:1.1;letter-spacing:-.02em}
 .metrics p{font-family:var(--mono);font-size:11px;color:var(--ink-muted);margin:8px 0 0}
 .cites{color:var(--ink-muted)}
+.citeline{margin:14px 0 0;font-size:14px;color:var(--ink-muted)}
 .links{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:30px;font-size:15px}
 .links .mail{color:var(--ink-muted);font-family:var(--mono);font-size:13.5px}
 figure.portrait{margin:0;border:1px solid var(--border-hairline);padding:10px;background:var(--bg-paper)}
@@ -78,9 +79,9 @@ figure.portrait{margin:0;border:1px solid var(--border-hairline);padding:10px;ba
 .focus{margin-top:28px}
 .focus h3{font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:0;color:var(--ink-muted);margin-bottom:6px}
 .focus ol{list-style:none;margin:0;padding:0;font-size:14.5px;line-height:1.5}
-.focus li{display:grid;grid-template-columns:34px minmax(0,1fr);padding:10px 0;border-top:1px solid var(--border-hairline)}
+.focus li{padding:10px 0;border-top:1px solid var(--border-hairline)}
+.focus li b{font-weight:600;color:var(--ink-primary)}
 .focus li:last-child{border-bottom:1px solid var(--border-hairline)}
-.focus li b{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--ink-muted);padding-top:2px}
 
 /* themes */
 .themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink-primary)}
@@ -97,8 +98,7 @@ figure.portrait{margin:0;border:1px solid var(--border-hairline);padding:10px;ba
 .direction h3{font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:0;color:var(--ink-muted);padding-top:6px}
 .direction .lead{font-family:var(--serif);font-size:clamp(19px,2vw,21px);line-height:1.55;margin:0;max-width:44em}
 .direction ol{list-style:none;counter-reset:q;margin:24px 0 0;padding:0;max-width:52em}
-.direction li{counter-increment:q;display:grid;grid-template-columns:36px minmax(0,1fr);padding:14px 0;border-top:1px solid var(--border-hairline);font-size:15.5px;color:var(--ink-muted)}
-.direction li::before{content:"Q" counter(q);font-family:var(--mono);font-size:12px;color:var(--accent-navy);padding-top:3px}
+.direction li{padding:14px 0;border-top:1px solid var(--border-hairline);font-size:15.5px;color:var(--ink-muted)}
 .direction li b{display:block;font-family:var(--serif);font-size:18px;font-weight:500;color:var(--ink-primary);letter-spacing:-.01em;margin-bottom:2px}
 .direction li:last-child{border-bottom:1px solid var(--border-hairline)}
 .direction .close{margin:18px 0 0;font-size:15px;color:var(--ink-muted);max-width:52em}
@@ -163,7 +163,7 @@ figure.portrait{margin:0;border:1px solid var(--border-hairline);padding:10px;ba
 .tlist .d{font-family:var(--mono);font-size:12.5px;color:var(--ink-muted);padding-top:3px}
 .tlist i{font-family:var(--serif);font-size:18px;font-style:normal;line-height:1.35;display:block}
 .tlist .v{color:var(--ink-muted);font-size:14px;margin-top:4px}
-.tlist .award{font-family:var(--mono);font-size:11.5px;color:var(--accent-oxblood);border:1px solid var(--accent-oxblood);border-radius:var(--radius);padding:1px 7px;white-space:nowrap;align-self:start;margin-top:3px}
+.tlist .award{font-size:13.5px;color:var(--accent-oxblood);white-space:nowrap;align-self:start;margin-top:3px}
 .tlist figure{grid-column:2/-1;margin:14px 0 4px;max-width:460px;border:1px solid var(--border-hairline);padding:8px;background:var(--bg-paper)}
 .tlist figure.lg{max-width:720px}
 .tlist figure button{display:block;width:100%;cursor:zoom-in}
@@ -252,7 +252,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
       <li><a href="#talks">Talks</a></li>
       <li><a href="#education">Education &amp; Honors</a></li>
     </ul>
-    <a class="cv" href="cv.pdf">[CV ↓]</a>
+    <a class="cv" href="cv.pdf" hidden>[CV ↓]</a>
   </div>
 </header>
 
@@ -261,7 +261,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
   <div class="hero">
     <div class="wrap grid">
       <div>
-        <p class="kicker rise" style="animation-delay:.05s">Materials Science &amp; Engineering · Taipei</p>
         <h1 class="rise" style="animation-delay:.12s">Meng-Chun Chiu <span class="zh">邱孟均</span></h1>
         <p class="affil rise" style="animation-delay:.2s">Researcher, Microstructures and Metallurgy Laboratory
           <span>National Taiwan University of Science and Technology (NTUST)</span></p>
@@ -270,33 +269,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
           <p class="next">He is applying to Ph.D. programs in physical metallurgy, extreme-environment materials, and in-situ microscopy.</p>
         </div>
         <nav class="links rise" style="animation-delay:.4s" aria-label="Profiles">
+          <a href="mailto:mcchiu0308@gmail.com">mcchiu0308@gmail.com</a>
           <a href="https://scholar.google.com/citations?user=h25fRjMAAAAJ">Google Scholar</a>
           <a href="https://orcid.org/0009-0002-7987-9259">ORCID</a>
-          <a href="cv.pdf">CV (PDF)</a>
-          <a href="mailto:mcchiu0308@gmail.com">Email</a>
-          <span class="mail">mcchiu0308@gmail.com</span>
         </nav>
+        <p class="citeline rise" style="animation-delay:.45s"><span id="m-cites">120</span> citations, h-index <span id="m-h">7</span>, counted by <a href="https://openalex.org/A5113185835">OpenAlex</a><span id="m-note"> as of 19 Dec 2026</span>.</p>
       </div>
       <aside class="rise" style="animation-delay:.35s">
         <figure class="portrait">
           <img class="ph" src="portrait.jpg" alt="Portrait of Meng-Chun Chiu" width="640" height="960">
-          <figcaption><span>邱孟均</span><span>Taipei</span></figcaption>
         </figure>
         <div class="focus">
           <h3>Current focus</h3>
           <ol>
-            <li><b>i.</b><span><b style="font:inherit;color:var(--ink-primary)">Corrosion</b> — how processing-modified microstructures change corrosion-product layers and attack paths</span></li>
-            <li><b>ii.</b><span><b style="font:inherit;color:var(--ink-primary)">TEM characterization</b> — HRTEM and STEM-EDS of precipitates and corrosion cross-sections</span></li>
+            <li><span><b>Corrosion.</b> How processing-modified microstructures change corrosion-product layers and attack paths.</span></li>
+            <li><span><b>TEM characterization.</b> HRTEM and STEM-EDS of precipitates and corrosion cross-sections.</span></li>
           </ol>
-        </div>
-        <div class="metrics">
-          <h3>Citation metrics</h3>
-          <dl>
-            <div><dt>Citations</dt><dd id="m-cites">120</dd></div>
-            <div><dt>h-index</dt><dd id="m-h">7</dd></div>
-            <div><dt>Indexed works</dt><dd id="m-works">15</dd></div>
-          </dl>
-          <p id="m-note">Source: <a href="https://openalex.org/A5113185835">OpenAlex</a> · as of 19 Dec 2026 · <a href="https://scholar.google.com/citations?user=h25fRjMAAAAJ">Google Scholar</a></p>
         </div>
       </aside>
     </div>
@@ -315,7 +303,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
   <!-- RESEARCH THEMES -->
   <section id="research">
     <div class="wrap">
-      <div class="sec-head"><span class="num">§ 1</span><h2>Research themes<small>研究主題 · Select a theme to see its papers</small></h2></div>
+      <div class="sec-head"><span class="num"></span><h2>Research themes<small>研究主題</small></h2></div>
       <div class="themes" id="themes"></div>
       <div class="direction">
         <h3>Research direction</h3>
@@ -335,7 +323,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
   <!-- PUBLICATIONS -->
   <section id="publications">
     <div class="wrap">
-      <div class="sec-head"><span class="num">§ 2</span><h2>Publications<small>期刊論文 · 12 peer-reviewed journal articles, 3 as first author</small></h2></div>
+      <div class="sec-head"><span class="num"></span><h2>Publications<small>期刊論文</small></h2></div>
       <div class="filters" id="filters" role="group" aria-label="Filter publications by theme"></div>
       <div class="pubbar">
         <p class="pubmeta" id="pubmeta" aria-live="polite"></p>
@@ -347,13 +335,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
         </div>
       </div>
       <ol class="pubs" id="pubs"></ol>
+      <noscript><p>The publication list needs JavaScript. The full list is also on <a href="https://scholar.google.com/citations?user=h25fRjMAAAAJ">Google Scholar</a>.</p></noscript>
     </div>
   </section>
 
   <!-- EXPERIENCE -->
   <section id="projects">
     <div class="wrap">
-      <div class="sec-head"><span class="num">§ 3</span><h2>Research experience &amp; projects<small>研究經歷、教學與學術服務</small></h2></div>
+      <div class="sec-head"><span class="num"></span><h2>Research experience &amp; projects<small>研究經歷、教學與學術服務</small></h2></div>
       <ol class="xp" id="xp"></ol>
     </div>
   </section>
@@ -361,7 +350,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
   <!-- TALKS -->
   <section id="talks">
     <div class="wrap">
-      <div class="sec-head"><span class="num">§ 4</span><h2>Talks &amp; conferences<small>研討會發表 · 10 oral and 5 poster presentations</small></h2></div>
+      <div class="sec-head"><span class="num"></span><h2>Talks &amp; conferences<small>研討會發表</small></h2></div>
       <div class="tgroup">
         <h3 class="sub">Oral presentations</h3>
         <ol class="tlist" id="orals"></ol>
@@ -376,21 +365,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
   <!-- EDUCATION & HONORS -->
   <section id="education">
     <div class="wrap">
-      <div class="sec-head"><span class="num">§ 5</span><h2>Education &amp; honors<small>學歷與榮譽</small></h2></div>
+      <div class="sec-head"><span class="num"></span><h2>Education &amp; honors<small>學歷與榮譽</small></h2></div>
       <div class="ledger">
         <div>
           <div class="edu">
             <h3>B.S. in Materials Science and Engineering</h3>
-            <div class="d">National Taiwan University of Science and Technology · Sep 2022 – Jun 2026</div>
+            <div class="d">National Taiwan University of Science and Technology, Sep 2022 – Jun 2026</div>
             <dl>
-              <dt>GPA</dt><dd>4.21 / 4.30 · Rank 2 of 112</dd>
+              <dt>GPA</dt><dd>4.21 / 4.30, ranked 2nd of 112</dd>
               <dt>Advisor</dt><dd>Prof. Chien-Lung Liang, Microstructures and Metallurgy Laboratory</dd>
               <dt>Focus</dt><dd>Physical metallurgy, recrystallization and texture, electromigration reliability</dd>
             </dl>
           </div>
           <div class="edu">
             <h3>Exchange Student, Materials Science and Engineering</h3>
-            <div class="d">National University of Singapore · Aug – Dec 2024</div>
+            <div class="d">National University of Singapore, Aug – Dec 2024</div>
           </div>
           <div class="methods">
             <h3 class="sub">Methods</h3>
@@ -482,7 +471,7 @@ const PUBS = [
 ];
 
 const XP = [
- {k:'Lab research',r:'Researcher',o:'Microstructures and Metallurgy Laboratory, NTUST · Advisor: Prof. Chien-Lung Liang · Undergraduate researcher Feb 2023 – Jun 2026',d:'Feb 2023 – present',
+ {k:'Lab research',r:'Researcher',o:'Microstructures and Metallurgy Laboratory, NTUST, with Prof. Chien-Lung Liang. Undergraduate researcher, Feb 2023 – Jun 2026',d:'Feb 2023 – present',
   b:['Electro-treatment of metals: how direct current drives recovery, recrystallization and phase transformation in steels, Ni, Cu, W and Al alloys, separated from Joule heating with matched thermal benchmarks.',
      'Electromigration reliability of automotive power-module and fan-out packaging interconnects, in collaboration with ASE.'],
   tags:['EBSD','TEM','SEM','Strengthening models']},
@@ -517,13 +506,13 @@ const NEWS = [
 ];
 
 const ORALS = [
- {d:'Mar 2026',t:'Electro-spheroidization effects on mechanical and corrosion properties in S50C medium-carbon steels: A comparison with conventional subcritical spheroidization',v:'155th TMS Annual Meeting & Exhibition, San Diego, CA, USA',img:'tms2026.jpg',lg:true,cap:'TMS 2026 · San Diego · Phase Transformations and Microstructural Evolution'},
+ {d:'Mar 2026',t:'Electro-spheroidization effects on mechanical and corrosion properties in S50C medium-carbon steels: A comparison with conventional subcritical spheroidization',v:'155th TMS Annual Meeting & Exhibition, San Diego, CA, USA',img:'tms2026.jpg',lg:true,cap:'TMS 2026, San Diego. Phase Transformations and Microstructural Evolution session.'},
  {d:'Dec 2025',t:'Comparative spheroidization of S50C medium-carbon steels by electrical and subcritical heat treatments: Microstructure-property correlations and mechanisms',v:'International Student Workshop on Materials Science and Engineering (ISWMSE 2025), online',award:'Outstanding Presentation Award'},
  {d:'Oct 2025',t:'Electromigration of FCQFN Ag-plated Cu pillar solder interconnects for high-power automotive packaging: Effects of Ni metallization on interfacial reaction and electrical performance',v:'UAAT-KOOU Advanced Semiconductor Packaging Workshop, Taipei',award:'Outstanding Presentation Award'},
  {d:'Sep 2025',t:'Electro-spheroidization effects on mechanical properties in S50C medium-carbon steels: A comparison with conventional subcritical spheroidization',v:'NTUST-MSE College Student Research Competition, Taipei',award:'Third Place'},
- {d:'Mar 2025',t:'Electro-recrystallization behavior in cold-rolled nickel-chromium alloys under direct current stressing',v:'154th TMS Annual Meeting & Exhibition, Las Vegas, NV, USA',img:'tms2025.jpg',cap:'TMS 2025 · Las Vegas'},
+ {d:'Mar 2025',t:'Electro-recrystallization behavior in cold-rolled nickel-chromium alloys under direct current stressing',v:'154th TMS Annual Meeting & Exhibition, Las Vegas, NV, USA',img:'tms2025.jpg',cap:'TMS 2025, Las Vegas.'},
  {d:'Dec 2024',t:'Effect of electro-treatment on the annealing behavior in cold-rolled nickel-chromium alloy foils',v:'ISWMSE 2024, online',award:'Outstanding Oral Presentation Award'},
- {d:'Mar 2024',t:'Athermally-enhanced recrystallization behavior in cold-rolled pure Fe strips induced by novel electro-treatment: A comprehensive study of microstructure, texture, crystallinity, and mechanical property',v:'153rd TMS Annual Meeting & Exhibition, Orlando, FL, USA',img:'tms2024.jpg',cap:'TMS 2024 · Orlando'},
+ {d:'Mar 2024',t:'Athermally-enhanced recrystallization behavior in cold-rolled pure Fe strips induced by novel electro-treatment: A comprehensive study of microstructure, texture, crystallinity, and mechanical property',v:'153rd TMS Annual Meeting & Exhibition, Orlando, FL, USA',img:'tms2024.jpg',cap:'TMS 2024, Orlando.'},
  {d:'Dec 2023',t:'Electro-recrystallization in cold-rolled pure Fe with athermally-enhanced characteristics',v:'ISWMSE 2023, online'},
  {d:'Dec 2023',t:'Electromigration in advanced high-power automobile interconnects with Ni and Ag metallizations at solder/Cu interfaces',v:'ISWMSE 2023, online',award:'Best Oral Presentation Award'},
  {d:'Nov 2023',t:'Applications of Ni and Ag metallizations at the solder/Cu interfaces in advanced high-power automobile interconnects: An electromigration study',v:'TACT International Thin Films Conference, Taipei'}
@@ -633,7 +622,7 @@ const setFilter = f => {
   document.querySelectorAll('#filters button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
   let n = 0;
   document.querySelectorAll('.pub').forEach(li => { const show = f==='all' || li.dataset.cat===f; li.hidden = !show; if (show) n++; });
-  $('pubmeta').textContent = (f==='all' ? `Showing all ${n} articles` : `Showing ${n} of ${PUBS.length} · ${catName(f)}`) + ` · ${SORT_LABEL[curSort]}`;
+  $('pubmeta').textContent = (f==='all' ? `${n} peer-reviewed articles, ${PUBS.filter(p=>p.first).length} as first author` : `${n} of ${PUBS.length} articles in ${catName(f)}`) + `, ${SORT_LABEL[curSort]}`;
 };
 $('sorts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; curSort = b.dataset.s; applySort(); setFilter(curFilter); });
 applySort();
@@ -663,9 +652,8 @@ setFilter('all');
     const counts = [...all.values()].sort((x, y) => y - x);
     $('m-cites').textContent = counts.reduce((t, c) => t + c, 0);
     $('m-h').textContent = counts.filter((c, i) => c >= i + 1).length;
-    $('m-works').textContent = all.size;
     const now = new Date();
-    $('m-note').childNodes[2].textContent = ` · live, ${now.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})} · `;
+    $('m-note').textContent = ` as of ${now.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}`;
   } catch (e) { /* keep the snapshot */ }
 })();
 
@@ -695,7 +683,6 @@ $('xp').innerHTML = XP.map(x => `
       <h3>${esc(x.r)}</h3>
       <p class="org">${esc(x.o)}</p>
       <ul>${x.b.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
-      ${x.tags ? `<div class="tags">${x.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
     </div>
     <span class="date">${esc(x.d)}</span>
   </li>`).join('');
