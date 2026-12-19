@@ -12,6 +12,7 @@ Personal academic website of Meng-Chun Chiu (邱孟均) — https://mcchiu0308.g
 | `CATS` | 三個研究主題 |
 | `PUBS` | 期刊論文（`c` 是主題分類 `rx` / `pt` / `em`，`first:true` 表示第一作者） |
 | `CITES` | 每篇論文的引用數快照（網站上線後會自動從 OpenAlex 更新） |
+| `PROCS` | 會議論文（欄位同 `PUBS`，`j` 填會議論文集名稱） |
 | `XP` | 進行中的研究計畫 |
 | `TEACHING` | 教學（一行一門課：時間、課名與角色、單位） |
 | `SERVICE` | 學術服務（審稿期刊、研討會籌辦） |

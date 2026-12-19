@@ -115,6 +115,8 @@ figure.portrait{margin:0;border:1px solid var(--border-hairline);padding:10px;ba
 .sorts button:hover{color:var(--ink-primary)}
 .sorts button[aria-pressed=true]{color:var(--accent-navy);border-bottom-color:var(--accent-navy)}
 .pubs{list-style:none;margin:0;padding:0}
+.procs-h{margin:48px 0 0;padding-bottom:10px;border-bottom:1px solid var(--ink-primary)}
+#procwrap[hidden]{display:none}
 .pub{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;padding:30px 0;border-bottom:1px solid var(--border-hairline)}
 .pub[hidden]{display:none}
 .pub .yr{font-family:var(--mono);font-size:14px;color:var(--ink-muted);padding-top:3px}
@@ -335,7 +337,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
   <!-- PUBLICATIONS -->
   <section id="publications">
     <div class="wrap">
-      <div class="sec-head"><span class="num"></span><h2>Publications<small>期刊論文</small></h2></div>
+      <div class="sec-head"><span class="num"></span><h2>Publications<small>期刊與會議論文</small></h2></div>
       <div class="filters" id="filters" role="group" aria-label="Filter publications by theme"></div>
       <div class="pubbar">
         <p class="pubmeta" id="pubmeta" aria-live="polite"></p>
@@ -347,6 +349,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
         </div>
       </div>
       <ol class="pubs" id="pubs"></ol>
+      <div id="procwrap">
+        <h3 class="sub procs-h">Conference proceedings</h3>
+        <ol class="pubs" id="procs"></ol>
+      </div>
       <noscript><p>The publication list needs JavaScript. The full list is also on <a href="https://scholar.google.com/citations?user=h25fRjMAAAAJ">Google Scholar</a>.</p></noscript>
     </div>
   </section>
@@ -431,7 +437,7 @@ const CATS = [
   {id:'pt', name:'Phase Transformation & Precipitation', zh:'相變態與析出',
    blurb:'Electro-spheroidization of cementite in medium-carbon steel and current-induced strengthening or softening in precipitation-hardened aluminum alloys, each tested against a matched thermal control.'},
   {id:'em', name:'Electromigration Reliability', zh:'電遷移可靠度',
-   blurb:'Failure pathways in automotive solder joints and 3D Cu via interconnects for fan-out packaging, linking resistance evolution to interfacial reactions, voids and cracks. Carried out in collaboration with ASE.'}
+   blurb:'Failure pathways in automotive solder joints, 3D Cu via interconnects and Cu redistribution lines for fan-out packaging, linking resistance evolution to interfacial reactions, voids and cracks. Carried out in collaboration with ASE.'}
 ];
 
 const PUBS = [
@@ -484,6 +490,26 @@ const PUBS = [
   a:['Yung-Hua Chen','Meng-Chun Chiu','Hsuan-Cheng Huang','Chien-Lung Liang'],j:'Materials Letters',tag:'Mater. Lett. 2024',vol:'369',pp:'136738',doi:'10.1016/j.matlet.2024.136738',date:'2024-08',
   hl:'Electrical annealing at 4.0 × 10⁴ A/cm² recrystallizes cold-rolled Al-3Mg at 158.5 °C and softens it by up to 48.2%, as a lower-temperature alternative to warm forming.'}
 ];
+
+/* conference proceedings: same fields as PUBS (j = proceedings title) */
+const PROCS = [
+ {y:2024,c:'em',key:'liu2024impact',
+  t:'Electromigration failure study of advanced flip-chip QFN solder interconnects with various metallization combinations for high-power automobile applications',
+  a:['Yu-Chun Liu','Shan-Bo Wang','Meng-Chun Chiu','Min-Yan Tsai','Yung-Sheng Lin','Chen-Chao Wang','Chih-Pin Hung','Chien-Lung Liang'],
+  j:'2024 19th International Microsystems, Packaging, Assembly and Circuits Technology Conference (IMPACT)',tag:'IMPACT 2024',pp:'219–222',doi:'10.1109/IMPACT63555.2024.10818931',date:'2024-10',
+  hl:'FCQFN solder joints with different metallization stacks were stressed at 2 A (about 1.0 × 10⁴ A/cm²) and 160 °C until their resistance had risen by 200%. A Ni layer at the Cu pillar/Sn-1.8Ag interface slows Cu–Sn intermetallic growth, leaves solder in place and favors (Cu,Ni)₆Sn₅, which avoids Kirkendall voiding in Cu₃Sn. An Ag layer on the lead frame does little to stop interdiffusion or Cu₃Sn formation in either electron-flow direction, and the anode side always grows the thicker intermetallic.'},
+ {y:2024,c:'em',key:'liang2024icep',
+  t:'Direct observation of void nucleation and growth in a 2-µm-wide Cu redistribution line during in situ electromigration',
+  a:['Chien-Lung Liang','Yung-Sheng Lin','Min-Yan Tsai','Meng-Chun Chiu','Shan-Bo Wang','Chih-Pin Hung','Kwang-Lung Lin'],
+  j:'2024 International Conference on Electronics Packaging (ICEP)',tag:'ICEP 2024',pp:'1–2',doi:'10.23919/ICEP61562.2024.10535693',date:'2024-04',
+  hl:'In-situ SEM follows a 2-µm-wide fan-out Cu redistribution line embedded in polyimide while it carries 1.14 × 10<sup>7</sup> A/cm² in ambient air. Nanovoids nucleate on grain boundaries, then grow and coalesce, and the line delaminates locally at the Cu oxide/Cu interface, so the failure can be traced step by step to void evolution.'},
+ {y:2023,c:'em',key:'tsai2023eptc',
+  t:'An electromigration study of Cu pillar interconnects in flip-chip QFN packaging under extreme conditions for high-power applications',
+  a:['Min-Yan Tsai','Chin-Li Kao','Shan-Bo Wang','Yung-Sheng Lin','Meng-Chun Chiu','Chien-Lung Liang'],
+  j:'2023 IEEE 25th Electronics Packaging Technology Conference (EPTC)',tag:'EPTC 2023',pp:'326–332',doi:'10.1109/EPTC59621.2023.10457564',date:'2023-12',
+  hl:'Cu pillar/Ni/Sn-1.8Ag/Ag interconnects in an FCQFN package were stressed at 10 kA/cm² and 150–180 °C with in-situ resistance monitoring. At high temperature the solder converts entirely to Sn-based intermetallics, with a clear polarity effect between the two electron-flow directions. A Black-type time-to-failure model gives an activation energy of 1.12 ± 0.03 eV and predicts that the joint can carry more than 2 A for 10 years at 105 °C at a 0.1% failure rate.'}
+];
+const ALL = [...PUBS, ...PROCS.map(p => ({...p, proc:true}))];
 
 const XP = [
  {k:'2025 – present',r:'Corrosion of electro-treated S50C steel',o:'Microstructures and Metallurgy Laboratory, NTUST',d:'',
@@ -548,7 +574,8 @@ const CITES = {
  '10.1016/j.mssp.2024.109256':22,'10.1016/j.matchar.2025.115285':17,'10.1016/j.surfcoat.2024.130828':16,
  '10.1016/j.msea.2025.149173':10,'10.1016/j.matlet.2024.137378':8,'10.1016/j.matchar.2025.115591':7,
  '10.1016/j.matlet.2024.136738':6,'10.1016/j.msea.2026.150343':5,'10.1007/s11837-025-08069-5':3,
- '10.1007/s11837-025-07960-5':2,'10.1007/s11837-026-08135-6':1,'10.1016/j.matlet.2025.139462':3
+ '10.1007/s11837-025-07960-5':2,'10.1007/s11837-026-08135-6':1,'10.1016/j.matlet.2025.139462':3,
+ '10.23919/icep61562.2024.10535693':10,'10.1109/eptc59621.2023.10457564':8,'10.1109/impact63555.2024.10818931':2
 };
 const OPENALEX_AUTHOR = 'A5113185835';
 
@@ -562,36 +589,36 @@ $('themes').innerHTML = CATS.map((c,i) => `
     <span class="n">0${i+1}</span>
     <h3>${esc(c.name)}</h3>
     <p>${esc(c.blurb)}</p>
-    <span class="go">${PUBS.filter(p=>p.c===c.id).length} papers →</span>
+    <span class="go">${ALL.filter(p=>p.c===c.id).length} papers →</span>
   </button>`).join('');
 
 /* filters */
 const opts = [{id:'all',name:'All'}, ...CATS];
-$('filters').innerHTML = opts.map(o => `<button data-f="${o.id}" aria-pressed="${o.id==='all'}">${esc(o.name)}<sup>${o.id==='all'?PUBS.length:PUBS.filter(p=>p.c===o.id).length}</sup></button>`).join('');
+$('filters').innerHTML = opts.map(o => `<button data-f="${o.id}" aria-pressed="${o.id==='all'}">${esc(o.name)}<sup>${o.id==='all'?ALL.length:ALL.filter(p=>p.c===o.id).length}</sup></button>`).join('');
 
 /* publications: first-author first, then by year desc */
-const ordered = PUBS.slice().sort((a,b) => b.date.localeCompare(a.date) || (b.first?1:0)-(a.first?1:0));
+const ordered = ALL.slice().sort((a,b) => b.date.localeCompare(a.date) || (b.first?1:0)-(a.first?1:0));
 const authors = a => a.map(n => n === ME ? `<b>${esc(n)}</b>` : esc(n)).join(', ');
 const bibtex = p => {
   const f = [
     `  title     = {${p.t}}`,
     `  author    = {${p.a.join(' and ')}}`,
-    `  journal   = {${p.j}}`,
+    p.proc ? `  booktitle = {${p.j}}` : `  journal   = {${p.j}}`,
     `  year      = {${p.y}}`,
     p.vol && `  volume    = {${p.vol}}`,
     p.pp && `  pages     = {${p.pp.replace('–','--')}}`,
     `  doi       = {${p.doi}}`
   ].filter(Boolean);
-  return `@article{${p.key},\n${f.join(',\n')}\n}`;
+  return `@${p.proc?'inproceedings':'article'}{${p.key},\n${f.join(',\n')}\n}`;
 };
-$('pubs').innerHTML = ordered.map((p,i) => `
+const pubLi = (p,i) => `
   <li class="pub" data-cat="${p.c}" data-i="${i}">
     <div class="yr">${p.y}<span>${p.first?'First author':'Co-author'}</span></div>
     <div>
       <h3>${esc(p.t)}</h3>
       <p class="au">${authors(p.a)}</p>
       <div class="venue"><span class="tag${p.first?' first':''}">${esc(p.tag)}</span><span class="muted"><i>${esc(p.j)}</i>${p.vol?` ${esc(p.vol)}`:''}${p.pp?`, ${esc(p.pp)}`:''}</span></div>
-      <div class="hl"><span class="lab">RESEARCH HIGHLIGHT</span>${esc(p.hl).replace(/&lt;(\/?)sub&gt;/g,'<$1sub>')}</div>
+      <div class="hl"><span class="lab">RESEARCH HIGHLIGHT</span>${esc(p.hl).replace(/&lt;(\/?)(sub|sup)&gt;/g,'<$1$2>')}</div>
       <div class="acts">
         <a href="https://doi.org/${esc(p.doi)}">[PDF]</a>
         <a href="https://doi.org/${esc(p.doi)}">[DOI]</a>
@@ -600,12 +627,14 @@ $('pubs').innerHTML = ordered.map((p,i) => `
       </div>
       <div class="bib" id="bib${i}" hidden><button type="button" class="copy" data-copy="${i}">Copy</button><pre>${esc(bibtex(p))}</pre></div>
     </div>
-  </li>`).join('');
+  </li>`;
+$('pubs').innerHTML = ordered.map((p,i) => p.proc ? '' : pubLi(p,i)).join('');
+$('procs').innerHTML = ordered.map((p,i) => p.proc ? pubLi(p,i) : '').join('');
 
 let curFilter = 'all', curSort = 'new';
 const SORT_LABEL = {new:'newest first', old:'oldest first', cite:'most cited first'};
-const applySort = () => {
-  const box = $('pubs');
+const applySort = () => ['pubs','procs'].forEach(id => {
+  const box = $(id);
   const items = [...box.children];
   const pub = li => ordered[+li.dataset.i];
   const cites = li => CITES[pub(li).doi.toLowerCase()] ?? -1;
@@ -615,13 +644,19 @@ const applySort = () => {
     return curSort === 'old' ? c : -c;
   }).forEach(li => box.appendChild(li));
   document.querySelectorAll('#sorts button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === curSort));
-};
+});
 const setFilter = f => {
   curFilter = f;
   document.querySelectorAll('#filters button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
-  let n = 0;
-  document.querySelectorAll('.pub').forEach(li => { const show = f==='all' || li.dataset.cat===f; li.hidden = !show; if (show) n++; });
-  $('pubmeta').textContent = (f==='all' ? `${n} peer-reviewed articles, ${PUBS.filter(p=>p.first).length} as first author` : `${n} of ${PUBS.length} articles in ${catName(f)}`) + `, ${SORT_LABEL[curSort]}`;
+  const show = li => f==='all' || li.dataset.cat===f;
+  let n = 0, m = 0;
+  document.querySelectorAll('#pubs .pub').forEach(li => { li.hidden = !show(li); if (!li.hidden) n++; });
+  document.querySelectorAll('#procs .pub').forEach(li => { li.hidden = !show(li); if (!li.hidden) m++; });
+  $('procwrap').hidden = m === 0;
+  const pc = k => `${k} conference paper${k===1?'':'s'}`;
+  $('pubmeta').textContent = (f==='all'
+    ? `${n} peer-reviewed articles, ${PUBS.filter(p=>p.first).length} as first author, and ${pc(m)}`
+    : `${n} of ${PUBS.length} articles${m?` and ${pc(m)}`:''} in ${catName(f)}`) + `, ${SORT_LABEL[curSort]}`;
 };
 $('sorts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; curSort = b.dataset.s; applySort(); setFilter(curFilter); });
 applySort();
@@ -635,7 +670,7 @@ setFilter('all');
   try {
     const key = d => (d || '').replace('https://doi.org/', '').toLowerCase();
     const get = url => fetch(url).then(r => r.ok ? r.json() : Promise.reject(r.status));
-    const dois = PUBS.map(p => p.doi.toLowerCase());
+    const dois = ALL.map(p => p.doi.toLowerCase());
     const [byAuthor, byDoi] = await Promise.all([
       get(`https://api.openalex.org/works?filter=authorships.author.id:${OPENALEX_AUTHOR}&per-page=100&select=id,doi,cited_by_count`),
       get(`https://api.openalex.org/works?filter=doi:${dois.join('|')}&per-page=100&select=id,doi,cited_by_count`)
@@ -662,7 +697,7 @@ $('themes').addEventListener('click', e => {
   setFilter(b.dataset.cat);
   $('publications').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 });
-$('pubs').addEventListener('click', async e => {
+$('publications').addEventListener('click', async e => {
   const t = e.target.closest('[data-bib]');
   if (t) { const box = $('bib'+t.dataset.bib); box.hidden = !box.hidden; t.setAttribute('aria-expanded', !box.hidden); return; }
   const c = e.target.closest('[data-copy]');
