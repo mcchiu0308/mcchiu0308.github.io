@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meng-Chun Chiu — Materials Science</title>
-<meta name="claude:search" content="Personal academic website of a materials science researcher. Visitors read a research statement, filter journal publications by theme, open highlight notes and copy BibTeX, and browse research experience, education and honors. Styled like a quiet university-press monograph on warm paper with hairline rules.">
+<meta name="claude:search" content="Personal academic website of a materials science researcher. Visitors read a research statement, filter journal publications by theme, open highlight notes and copy BibTeX, and browse current projects, talks, teaching, education and honors. Styled like a quiet university-press monograph on warm paper with hairline rules.">
 <meta name="description" content="Meng-Chun Chiu — materials science researcher at NTUST working on electro-treatment, recrystallization, phase transformation and electromigration reliability, with quantitative EBSD and TEM.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -146,6 +146,12 @@ figure.portrait{margin:0;border:1px solid var(--border-hairline);padding:10px;ba
 .xp ul{margin:10px 0 0;padding-left:18px;font-size:15px}
 .xp ul li{display:list-item;border:0;padding:2px 0}
 .xp .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#projects .sub{margin-bottom:10px}
+.duties{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px;margin-top:44px}
+.duty{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink-primary)}
+.duty li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--border-hairline);font-size:15px;line-height:1.5}
+.duty .d{font-family:var(--mono);font-size:12.5px;color:var(--ink-muted);padding-top:2px}
+.duty .org{display:block;font-size:14px;color:var(--ink-muted)}
 .sub{font-family:var(--mono);font-size:12px;color:var(--ink-muted);font-weight:400;letter-spacing:0;margin-bottom:4px}
 /* news */
 .news{padding:0 0 56px}
@@ -229,6 +235,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
   .tlist .award{justify-self:start}
   .tlist figure{grid-column:1}
   .news li{grid-template-columns:72px minmax(0,1fr);gap:12px}
+  .duties{grid-template-columns:minmax(0,1fr);gap:36px}
   .sec-head{margin-bottom:28px}
   .pub{padding:24px 0}
   .pub .yr span{display:inline;margin-left:8px}
@@ -314,7 +321,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
             <li><span><b>Where does local evolution or damage begin?</b> The aim is to map the starting crystallography (boundary type, grain orientation, defect distribution) onto in-situ or time-resolved measurements of local strain and damage in the same region, and to test whether particular boundaries or orientations actually control where evolution starts.</span></li>
             <li><span><b>How do material and environment effects separate under coupled conditions?</b> Under combined irradiation and corrosion, degradation reflects defect evolution, solute transport and a changing environment at once. Matched exposures and cross-sectional microscopy can pull these apart and connect corrosion paths to grain-boundary integrity.</span></li>
           </ol>
-          <p class="close">The approach carries over from current work: matched benchmarks, quantitative EBSD and TEM, and conclusions kept within what the evidence supports.</p>
+          <p class="close">Current work speaks most directly to the first question. The corrosion studies of electro-treated steel are a first step toward the third.</p>
         </div>
       </div>
     </div>
@@ -342,8 +349,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
   <!-- EXPERIENCE -->
   <section id="projects">
     <div class="wrap">
-      <div class="sec-head"><span class="num"></span><h2>Research experience &amp; projects<small>研究經歷、教學與學術服務</small></h2></div>
+      <div class="sec-head"><span class="num"></span><h2>Projects, teaching &amp; service<small>研究計畫、教學與學術服務</small></h2></div>
+      <h3 class="sub">Current projects</h3>
       <ol class="xp" id="xp"></ol>
+      <div class="duties">
+        <div><h3 class="sub">Teaching</h3><ol class="duty" id="teaching"></ol></div>
+        <div><h3 class="sub">Service</h3><ol class="duty" id="service"></ol></div>
+      </div>
     </div>
   </section>
 
@@ -372,24 +384,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
             <h3>B.S. in Materials Science and Engineering</h3>
             <div class="d">National Taiwan University of Science and Technology, Sep 2022 – Jun 2026</div>
             <dl>
-              <dt>GPA</dt><dd>4.21 / 4.30, ranked 2nd of 112</dd>
               <dt>Advisor</dt><dd>Prof. Chien-Lung Liang, Microstructures and Metallurgy Laboratory</dd>
-              <dt>Focus</dt><dd>Physical metallurgy, recrystallization and texture, electromigration reliability</dd>
             </dl>
           </div>
           <div class="edu">
-            <h3>Exchange Student, Materials Science and Engineering</h3>
+            <h3>Exchange semester, Materials Science and Engineering</h3>
             <div class="d">National University of Singapore, Aug – Dec 2024</div>
           </div>
           <div class="methods">
             <h3 class="sub">Methods</h3>
-            <p><b>TEM/STEM.</b> Authorized independent user of a Talos F200X G2: BF/DF, SAED and zone-axis alignment, HRTEM, HAADF-STEM, STEM-EDS.</p>
-            <p><b>SEM &amp; quantitative EBSD.</b> Indexing-quality assessment, ODF/IPF/pole figures, Σ3 and boundary statistics, KAM/GOS, GND estimates.</p>
-            <p><b>Corrosion &amp; electrochemistry.</b> OCP, EIS with equivalent-circuit fitting, potentiodynamic polarization and Tafel analysis, immersion and mass loss, XRD of corrosion products.</p>
+            <p><b>TEM/STEM.</b> BF/DF imaging, SAED, HRTEM, HAADF-STEM and STEM-EDS on a Talos F200X G2.</p>
+            <p><b>SEM &amp; quantitative EBSD.</b> ODF, IPF and pole figures, Σ3 and boundary statistics, KAM/GOS and GND density.</p>
+            <p><b>Corrosion &amp; electrochemistry.</b> OCP, EIS with equivalent-circuit fitting, potentiodynamic polarization and Tafel analysis, immersion and mass loss, and XRD of corrosion products.</p>
           </div>
         </div>
         <div>
-          <h3 class="sub" style="margin-bottom:14px">Honors &amp; awards</h3>
+          <h3 class="sub" style="margin-bottom:14px">Selected honors</h3>
           <ol class="honors" id="honors"></ol>
         </div>
       </div>
@@ -416,7 +426,7 @@ const CATS = [
   {id:'pt', name:'Phase Transformation & Precipitation', zh:'相變態與析出',
    blurb:'Electro-spheroidization of cementite in medium-carbon steel and current-induced strengthening or softening in precipitation-hardened aluminum alloys, each tested against a matched thermal control.'},
   {id:'em', name:'Electromigration Reliability', zh:'電遷移可靠度',
-   blurb:'Failure pathways in automotive solder joints and 3D Cu via interconnects for fan-out packaging, linking resistance evolution to interfacial reactions, voids and cracks.'}
+   blurb:'Failure pathways in automotive solder joints and 3D Cu via interconnects for fan-out packaging, linking resistance evolution to interfacial reactions, voids and cracks. Carried out in collaboration with ASE.'}
 ];
 
 const PUBS = [
@@ -471,36 +481,30 @@ const PUBS = [
 ];
 
 const XP = [
- {k:'Lab research',r:'Researcher',o:'Microstructures and Metallurgy Laboratory, NTUST, with Prof. Chien-Lung Liang. Undergraduate researcher, Feb 2023 – Jun 2026',d:'Feb 2023 – present',
-  b:['Electro-treatment of metals: how direct current drives recovery, recrystallization and phase transformation in steels, Ni, Cu, W and Al alloys, separated from Joule heating with matched thermal benchmarks.',
-     'Electromigration reliability of automotive power-module and fan-out packaging interconnects, in collaboration with ASE.'],
-  tags:['EBSD','TEM','SEM','Strengthening models']},
- {k:'Ongoing project',r:'Corrosion of electro-treated S50C steel',o:'Microstructures and Metallurgy Laboratory, NTUST',d:'2025 – present',
+ {k:'2025 – present',r:'Corrosion of electro-treated S50C steel',o:'Microstructures and Metallurgy Laboratory, NTUST',d:'',
   b:['Some electro-treated conditions lose less mass during long-term immersion even though they form the same crystalline corrosion products. The open question is whether the difference lies in the structure of the rust layer or in how attack penetrates the substrate.',
-     'Methods: EIS, potentiodynamic polarization, immersion and mass-loss testing, and cross-sectional SEM/TEM of FIB lamellae.'],
-  tags:['EIS','Polarization','FIB-TEM']},
- {k:'Ongoing project',r:'Electro-precipitation in AA7075',o:'Microstructures and Metallurgy Laboratory, NTUST',d:'2026 – present',
-  b:['Identifying and quantifying strengthening precipitates after electro-treatment by HRTEM and STEM-EDS of FIB specimens.',
-     'Characterizing precipitate chemistry and crystallographic features.'],
-  tags:['HRTEM','STEM-EDS']},
- {k:'Teaching',r:'TEM Teaching Assistant and Characterization Support',o:'National Taiwan University of Science and Technology',d:'Jun 2026 – present',
-  b:['Trains new users on the Talos F200X G2 (holder insertion, alignment, SAED, imaging and STEM-EDS) and runs commissioned TEM characterization.',
-     'Wrote the lab\'s first TEM standard operating procedure, covering common failure modes, diagnostic checks and recovery steps.']},
- {k:'Teaching',r:'Teaching Assistant, Materials Science (I)',o:'National Taiwan University of Science and Technology',d:'Sep – Dec 2025',
-  b:['Supported the introductory undergraduate materials science course.']},
- {k:'Teaching',r:'Teaching Assistant, X-Ray Diffraction and Crystallography (EMI)',o:'National Taiwan University of Science and Technology',d:'Feb – Jun 2025',
-  b:['Prepared English-language course materials and laboratory demonstrations.']},
- {k:'Service',r:'Ad Hoc Reviewer, JOM',o:'Springer Nature',d:'2025 – 2026',
-  b:['Reviewed two manuscripts.']},
- {k:'Service',r:'Student Organizer and Session Chair, ISWMSE 2024',o:'International Student Workshop on Materials Science and Engineering',d:'Dec 2024',
-  b:['Built the workshop website, organized the technical sessions and chaired an oral session.']}
+     'Methods: EIS, potentiodynamic polarization, immersion and mass-loss testing, and cross-sectional SEM/TEM of FIB lamellae.']},
+ {k:'2026 – present',r:'Electro-precipitation in AA7075',o:'Microstructures and Metallurgy Laboratory, NTUST',d:'',
+  b:['Which strengthening precipitates form after electro-treatment, and in what size, number density and chemistry.',
+     'Methods: HRTEM and STEM-EDS of FIB specimens.']}
+];
+
+const TEACHING = [
+ {d:'2026 –',t:'Transmission electron microscopy (Talos F200X G2), teaching assistant and user training',o:'NTUST'},
+ {d:'Fall 2025',t:'Materials Science (I), teaching assistant',o:'NTUST'},
+ {d:'Spring 2025',t:'X-Ray Diffraction and Crystallography, taught in English, teaching assistant',o:'NTUST. Outstanding EMI Teaching Assistant Award.'}
+];
+
+const SERVICE = [
+ {d:'2025 –',t:'Reviewer, JOM'},
+ {d:'Dec 2024',t:'Student organizer and session chair',o:'International Student Workshop on Materials Science and Engineering (ISWMSE 2024)'}
 ];
 
 const NEWS = [
  {d:'Dec 2026',t:'Writing up electro-treatment studies of pure Fe and pure Zn.',st:'Manuscripts in preparation'},
  {d:'Dec 2026',t:'Ongoing work on Cu-8 wt% Sn: low-temperature electro-treatment and corrosion resistance.'},
  {d:'Jun 2026',t:'Ni-20Cr electro-recrystallization paper published in JOM 78(6), alongside two co-authored articles in the same issue.'},
- {d:'Jun 2026',t:'Completed the B.S. in Materials Science and Engineering at NTUST; continuing in the MM Lab as a researcher and TEM teaching assistant.'},
+ {d:'Jun 2026',t:'Completed the B.S. in Materials Science and Engineering at NTUST; continuing in the MM Lab as a researcher.'},
  {d:'Mar 2026',t:'Presented work on electro-spheroidization and corrosion of S50C steel at the 155th TMS Annual Meeting in San Diego.'},
  {d:'Nov 2025',t:'S50C electro-spheroidization paper published in Materials Characterization 229.'}
 ];
@@ -529,20 +533,10 @@ const POSTERS = [
 const HONORS = [
  {y:'2026',t:'Merit Award, 5th Walsin Lihwa × NTU Technical Exchange Poster Competition',top:true},
  {y:'2026',t:'Honorary Member, Phi Tau Phi Scholastic Honor Society of the Republic of China',top:true},
- {y:'2025',t:'Outstanding Presentation Award',o:'International Student Workshop on Materials Science and Engineering (ISWMSE 2025)'},
- {y:'2025',t:'Outstanding Presentation Award',o:'UAAT-KOOU Advanced Semiconductor Packaging Workshop'},
- {y:'2025',t:'USI Education Foundation Scholarship'},
  {y:'2025',t:'First Prize, CIE Student Engineering Paper Competition',o:'Chinese Institute of Engineers, Materials Engineering Division',top:true},
  {y:'2025',t:'Third Place, NTUST-MSE College Student Research Competition'},
- {y:'2025',t:'EMI Outstanding Teaching Assistant Award',o:'Office of Bilingual Education Initiatives, NTUST'},
- {y:'2024–25',t:'Makrite Industries Excellence Scholarship, First Prize',o:'Department of Materials Science and Engineering, NTUST'},
- {y:'2024',t:'Outstanding Oral Presentation Award',o:'ISWMSE 2024'},
- {y:'2024',t:'College Student Research Project Scholarship',o:'National Science and Technology Council (NSTC), 113-2813-C-011-026-E'},
- {y:'2024',t:'MOE Feiyang Scholarship',o:'Ministry of Education, Taiwan; exchange at NUS'},
- {y:'2023',t:'Best Oral Presentation Award',o:'ISWMSE 2023',top:true},
- {y:'2023',t:'Excellent Poster Award',o:'Materials Research Society–Taiwan International Conference (MRSTIC 2023)'},
- {y:'2023',t:'Outstanding Youth, College of Engineering, NTUST'},
- {y:'2022–23',t:'Dean\'s List Award (書卷獎), NTUST',o:'Fall 2022, Spring 2023, Fall 2023'}
+ {y:'2024',t:'Undergraduate Research Grant, National Science and Technology Council',o:'NSTC 113-2813-C-011-026-E'},
+ {y:'2023',t:'Best Oral Presentation Award',o:'ISWMSE 2023',top:true}
 ];
 
 const CITES = {
@@ -686,6 +680,9 @@ $('xp').innerHTML = XP.map(x => `
     </div>
     <span class="date">${esc(x.d)}</span>
   </li>`).join('');
+const dutyRow = x => `<li><span class="d">${esc(x.d)}</span><div>${esc(x.t)}${x.o?`<span class="org">${esc(x.o)}</span>`:''}</div></li>`;
+$('teaching').innerHTML = TEACHING.map(dutyRow).join('');
+$('service').innerHTML = SERVICE.map(dutyRow).join('');
 const talkRow = t => `<li><span class="d">${esc(t.d)}</span><div><i>${esc(t.t)}</i><div class="v">${esc(t.v)}</div></div>${t.award?`<span class="award">${esc(t.award)}</span>`:'<span></span>'}${t.img?`<figure class="${t.lg?'lg':''}"><button type="button" data-zoom="${esc(t.img)}" data-cap="${esc(t.cap||t.v)}" aria-label="Enlarge photo: ${esc(t.cap||t.v)}"><img src="${esc(t.img)}" alt="Presenting at ${esc(t.cap||t.v)}" loading="lazy" width="1440" height="810"></button><figcaption>${esc(t.cap||t.v)}</figcaption></figure>`:''}</li>`;
 $('orals').innerHTML = ORALS.map(talkRow).join('');
 $('posters').innerHTML = POSTERS.map(talkRow).join('');

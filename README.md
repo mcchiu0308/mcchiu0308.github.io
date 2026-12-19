@@ -12,9 +12,11 @@ Personal academic website of Meng-Chun Chiu (邱孟均) — https://mcchiu0308.g
 | `CATS` | 三個研究主題 |
 | `PUBS` | 期刊論文（`c` 是主題分類 `rx` / `pt` / `em`，`first:true` 表示第一作者） |
 | `CITES` | 每篇論文的引用數快照（網站上線後會自動從 OpenAlex 更新） |
-| `XP` | 研究經歷、教學與服務 |
+| `XP` | 進行中的研究計畫 |
+| `TEACHING` | 教學（一行一門課：時間、課名與角色、單位） |
+| `SERVICE` | 學術服務（審稿期刊、研討會籌辦） |
 | `ORALS` / `POSTERS` | 口頭與海報發表（`award` 填獎項，`img` 填照片檔名） |
-| `HONORS` | 榮譽與獎項（`top:true` 會以紅色標示） |
+| `HONORS` | 精選榮譽（`top:true` 會以紅色標示；研討會的發表獎項放在 `ORALS`／`POSTERS` 的 `award`） |
 
 在 GitHub 上點檔案右上角的鉛筆圖示即可編輯，存檔（Commit changes）後約一分鐘網站就會更新。
 
