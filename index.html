@@ -108,7 +108,12 @@ figure.portrait{margin:0;border:1px solid var(--border-hairline);padding:10px;ba
 .filters button:hover{color:var(--ink-primary)}
 .filters button[aria-pressed=true]{color:var(--accent-navy);border-bottom-color:var(--accent-navy)}
 .filters button sup{font-family:var(--mono);font-size:10.5px;margin-left:3px}
-.pubmeta{font-family:var(--mono);font-size:12.5px;color:var(--ink-muted);margin:14px 0 0}
+.pubbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px;margin-top:6px}
+.pubmeta{font-family:var(--mono);font-size:12.5px;color:var(--ink-muted);margin:0}
+.sorts{display:flex;align-items:center;gap:2px 14px;font-family:var(--mono);font-size:12.5px;color:var(--ink-muted)}
+.sorts button{min-height:40px;color:var(--ink-muted);border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.sorts button:hover{color:var(--ink-primary)}
+.sorts button[aria-pressed=true]{color:var(--accent-navy);border-bottom-color:var(--accent-navy)}
 .pubs{list-style:none;margin:0;padding:0}
 .pub{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;padding:30px 0;border-bottom:1px solid var(--border-hairline)}
 .pub[hidden]{display:none}
@@ -332,7 +337,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
     <div class="wrap">
       <div class="sec-head"><span class="num">§ 2</span><h2>Publications<small>期刊論文 · 12 peer-reviewed journal articles, 3 as first author</small></h2></div>
       <div class="filters" id="filters" role="group" aria-label="Filter publications by theme"></div>
-      <p class="pubmeta" id="pubmeta" aria-live="polite"></p>
+      <div class="pubbar">
+        <p class="pubmeta" id="pubmeta" aria-live="polite"></p>
+        <div class="sorts" id="sorts" role="group" aria-label="Sort publications">
+          <span>Sort</span>
+          <button type="button" data-s="new" aria-pressed="true">Newest</button>
+          <button type="button" data-s="old" aria-pressed="false">Oldest</button>
+          <button type="button" data-s="cite" aria-pressed="false">Most cited</button>
+        </div>
+      </div>
       <ol class="pubs" id="pubs"></ol>
     </div>
   </section>
@@ -420,51 +433,51 @@ const CATS = [
 const PUBS = [
  {y:2026,c:'rx',first:true,key:'chiu2026nicr',
   t:'Electro-recrystallization-driven microstructure, twin boundary network, and texture evolution in cold-rolled Ni-20Cr alloys under low-temperature electro-treatment',
-  a:['Meng-Chun Chiu','Min Ku','Yi-Chen Keng','Chien-Lung Liang'],j:'JOM',tag:'JOM 2026',vol:'78',pp:'5415–5437',doi:'10.1007/s11837-026-08135-6',
+  a:['Meng-Chun Chiu','Min Ku','Yi-Chen Keng','Chien-Lung Liang'],j:'JOM',tag:'JOM 2026',vol:'78',pp:'5415–5437',doi:'10.1007/s11837-026-08135-6',date:'2026-06',
   hl:'Direct current at 1.2–1.8 × 10⁴ A/cm² recrystallizes cold-rolled Ni-20Cr at low temperature, building an extensive Σ3 annealing-twin network and turning deformation texture into recrystallization components. An isothermal benchmark at the same temperature changes almost nothing, pointing to athermal electron–defect interactions as the driver and opening a route to current-assisted grain boundary engineering in Inconel-type alloys.'},
  {y:2025,c:'pt',first:true,key:'chiu2025s50c',
   t:'Electro-spheroidization effects on the mechanical property and microstructures in S50C medium-carbon steels: A comparison with conventional subcritical spheroidization',
-  a:['Meng-Chun Chiu','Chien-Lung Liang'],j:'Materials Characterization',tag:'Mater. Charact. 2025',vol:'229',pp:'115591',doi:'10.1016/j.matchar.2025.115591',
+  a:['Meng-Chun Chiu','Chien-Lung Liang'],j:'Materials Characterization',tag:'Mater. Charact. 2025',vol:'229',pp:'115591',doi:'10.1016/j.matchar.2025.115591',date:'2025-11',
   hl:'One hour of electro-treatment near 269 °C recrystallizes the ferrite and spheroidizes up to 99.5% of the cementite in S50C steel, softening it by 24.1% without severe grain growth; conventional subcritical spheroidization needs 24 h at 700 °C. Spheroidization proceeds by electro-fragmentation followed by Ostwald ripening, and a 269 °C thermal benchmark does not reproduce it.'},
  {y:2024,c:'em',first:true,key:'chiu2024em',
   t:'Applications of Ni and Ag metallizations at the solder/Cu interfaces in advanced high-power automobile interconnects: An electromigration study',
-  a:['Meng-Chun Chiu','Min-Yan Tsai','Shan-Bo Wang','Yung-Sheng Lin','Chien-Lung Liang'],j:'Surface and Coatings Technology',tag:'Surf. Coat. Technol. 2024',vol:'484',pp:'130828',doi:'10.1016/j.surfcoat.2024.130828',
+  a:['Meng-Chun Chiu','Min-Yan Tsai','Shan-Bo Wang','Yung-Sheng Lin','Chien-Lung Liang'],j:'Surface and Coatings Technology',tag:'Surf. Coat. Technol. 2024',vol:'484',pp:'130828',doi:'10.1016/j.surfcoat.2024.130828',date:'2024-05',
   hl:'Flip-chip QFN solder joints for automotive power modules degrade in two stages under 2 A at 160 °C: transformation into (Cu,Ni)₆Sn₅ and Cu₃Sn drives an early resistance jump, then Kirkendall voiding sustains a slower rise. Electron-flow direction sets how fast the Ni metallization dissolves, while a continuous Ag₃Sn layer blocks Sn/Cu interdiffusion at the lead frame.'},
  {y:2026,c:'rx',key:'huang2026cu',
   t:'Electro-recrystallization in cold-rolled pure copper: Mechanisms and correlations among microstructure, texture, crystallinity, micro-hardness, and electrical resistivity',
-  a:['Hsuan-Cheng Huang','Meng-Chun Chiu','Yi-Chen Keng','Chien-Lung Liang'],j:'Materials Science and Engineering: A',tag:'MSEA 2026',vol:'966',pp:'150343',doi:'10.1016/j.msea.2026.150343',
+  a:['Hsuan-Cheng Huang','Meng-Chun Chiu','Yi-Chen Keng','Chien-Lung Liang'],j:'Materials Science and Engineering: A',tag:'MSEA 2026',vol:'966',pp:'150343',doi:'10.1016/j.msea.2026.150343',date:'2026-07',
   hl:'Electro-treatment at 7.0–8.5 × 10⁴ A/cm² recrystallizes cold-rolled copper below 175 °C, lowering hardness by 52.9% and resistivity by 4.6%. Modeling attributes hardness to dislocation and grain-boundary strengthening and resistivity to lattice scattering, with coherent twins contributing little to either.'},
  {y:2025,c:'rx',key:'yang2025ni',
   t:'The behaviors and mechanisms of current-enhanced recrystallization and grain growth in as-rolled pure nickel during electrical annealing',
-  a:['Pao-Hsuan Yang','Meng-Chun Chiu','Hsuan-Cheng Huang','Chien-Lung Liang'],j:'Materials Science and Engineering: A',tag:'MSEA 2025',vol:'946',pp:'149173',doi:'10.1016/j.msea.2025.149173',
+  a:['Pao-Hsuan Yang','Meng-Chun Chiu','Hsuan-Cheng Huang','Chien-Lung Liang'],j:'Materials Science and Engineering: A',tag:'MSEA 2025',vol:'946',pp:'149173',doi:'10.1016/j.msea.2025.149173',date:'2025-11',
   hl:'In as-rolled nickel, recrystallization, grain growth and the shift from Copper-type to Cube texture switch on within a narrow current-density window, lowering hardness by up to 35.4%. Recrystallization and grain growth are driven mainly by athermal effects and recovery mainly by thermal ones, with over 99% less energy than conventional thermal annealing.'},
  {y:2025,c:'rx',key:'chen2025w',
   t:'Athermally-enhanced recovery and recrystallization behaviors in cold-rolled pure tungsten via electric current stressing',
-  a:['I-Hsien Chen','Meng-Chun Chiu','Hsuan-Cheng Huang','Chien-Lung Liang'],j:'Materials Characterization',tag:'Mater. Charact. 2025',vol:'227',pp:'115285',doi:'10.1016/j.matchar.2025.115285',
+  a:['I-Hsien Chen','Meng-Chun Chiu','Hsuan-Cheng Huang','Chien-Lung Liang'],j:'Materials Characterization',tag:'Mater. Charact. 2025',vol:'227',pp:'115285',doi:'10.1016/j.matchar.2025.115285',date:'2025-09',
   hl:'Current stressing at 235 °C (0.14 T<sub>m</sub>) recovers and recrystallizes cold-rolled tungsten, which is normally annealed near 1500 °C, softening it by 22.4% through subboundary conversion, grain refinement and rotated-Cube texture. A benchmark with the same thermal history isolates the athermal contribution.'},
  {y:2026,c:'pt',key:'cheng2026al2014',
   t:'The impact of direct-current electro-treatment on the microstructure and mechanical behavior of cold-rolled 2014 aluminum alloys',
-  a:['Yao-Lun Cheng','Meng-Chun Chiu','Jia-Zhen Wei','Chien-Lung Liang'],j:'JOM',tag:'JOM 2026',vol:'78',pp:'5369–5391',doi:'10.1007/s11837-025-07960-5',
+  a:['Yao-Lun Cheng','Meng-Chun Chiu','Jia-Zhen Wei','Chien-Lung Liang'],j:'JOM',tag:'JOM 2026',vol:'78',pp:'5369–5391',doi:'10.1007/s11837-025-07960-5',date:'2026-06',
   hl:'Increasing the current density shifts cold-rolled AA2014 from recovery to recrystallization and grain growth with texture randomization, reaching hardness comparable to a 500 °C solution treatment while using 95.7% less energy. Joule heating alone does not reproduce the extent of recrystallization.'},
  {y:2026,c:'em',key:'shao2026stagger',
   t:'Electromigration reliability and failure mechanisms in novel 3D Cu stagger-via interconnects for advanced high-density fan-out packaging',
-  a:['Kuan-Ju Shao','Meng-Chun Chiu','Jui-Yi Hu','Chien-Lung Liang','Min-Yan Tsai','Yung-Sheng Lin','Chen-Chao Wang','Chih-Pin Hung','Kwang-Lung Lin'],j:'JOM',tag:'JOM 2026',vol:'78',pp:'5188–5206',doi:'10.1007/s11837-025-08069-5',
+  a:['Kuan-Ju Shao','Meng-Chun Chiu','Jui-Yi Hu','Chien-Lung Liang','Min-Yan Tsai','Yung-Sheng Lin','Chen-Chao Wang','Chih-Pin Hung','Kwang-Lung Lin'],j:'JOM',tag:'JOM 2026',vol:'78',pp:'5188–5206',doi:'10.1007/s11837-025-08069-5',date:'2026-06',
   hl:'Stagger-via interconnects of three laterally offset Cu microvias, stressed at 6.8 × 10⁵ A/cm² and 180 °C for up to 2623 h, keep two microvias stable while the third is partly consumed by Cu₃Sn growth and void coalescence; degradation of the Al pad is the root cause of failure. Compared with the stack-via design, the staggered geometry delays intermetallic formation and markedly improves electromigration resistance.'},
  {y:2026,c:'rx',key:'huang2026kinetics',
   t:'Enhanced recrystallization efficiency in cold-rolled pure copper via electrical annealing: a kinetics study',
-  a:['Hsuan-Cheng Huang','Meng-Chun Chiu','Chien-Lung Liang'],j:'Materials Letters',tag:'Mater. Lett. 2026',vol:'403',pp:'139462',doi:'10.1016/j.matlet.2025.139462',
+  a:['Hsuan-Cheng Huang','Meng-Chun Chiu','Chien-Lung Liang'],j:'Materials Letters',tag:'Mater. Lett. 2026',vol:'403',pp:'139462',doi:'10.1016/j.matlet.2025.139462',date:'2026-01',
   hl:'Electro-treatment softens cold-rolled copper as effectively as conventional annealing, at temperatures 96–121 °C lower. JMAK and Arrhenius analysis of the hardness and EBSD data shows faster recrystallization kinetics and a lower apparent activation energy under current, attributed to athermal effects.'},
  {y:2025,c:'em',key:'shao2025stack',
   t:'An electromigration study of novel 3D Cu stack-via interconnects for advanced high-density fan-out packaging',
-  a:['Kuan-Ju Shao','Meng-Chun Chiu','Chien-Lung Liang','Min-Yan Tsai','Yung-Sheng Lin','Chen-Chao Wang','Chih-Pin Hung','Kwang-Lung Lin'],j:'Materials Science in Semiconductor Processing',tag:'MSSP 2025',vol:'188',pp:'109256',doi:'10.1016/j.mssp.2024.109256',
+  a:['Kuan-Ju Shao','Meng-Chun Chiu','Chien-Lung Liang','Min-Yan Tsai','Yung-Sheng Lin','Chen-Chao Wang','Chih-Pin Hung','Kwang-Lung Lin'],j:'Materials Science in Semiconductor Processing',tag:'MSSP 2025',vol:'188',pp:'109256',doi:'10.1016/j.mssp.2024.109256',date:'2025-03',
   hl:'Stacks of three Cu microvias tested at 5.1 × 10⁵ A/cm² and 180 °C fail differently depending on electron-flow direction: current crowding and Joule heating cause abrupt failure upstream, while Ni barrier depletion and Cu–Sn compound formation cause a gradual resistance rise downstream.'},
  {y:2024,c:'pt',key:'wu2024al7075',
   t:'Current-induced strengthening and softening behaviors in 7075 aluminum alloys with electro-treatment',
-  a:['Ming-Hung Wu','Yung-Hua Chen','Meng-Chun Chiu','Chien-Lung Liang'],j:'Materials Letters',tag:'Mater. Lett. 2024',vol:'377',pp:'137378',doi:'10.1016/j.matlet.2024.137378',
+  a:['Ming-Hung Wu','Yung-Hua Chen','Meng-Chun Chiu','Chien-Lung Liang'],j:'Materials Letters',tag:'Mater. Lett. 2024',vol:'377',pp:'137378',doi:'10.1016/j.matlet.2024.137378',date:'2024-12',
   hl:'Electro-treatment hardens solution-treated AA7075 by precipitation at 1.0–1.7 × 10⁴ A/cm² and softens it by precipitate re-dissolution at higher densities. Solution treatment followed by electro-treatment reaches T6-level hardness in 2 h instead of 25 h.'},
  {y:2024,c:'rx',key:'chen2024almg',
   t:'Development of a novel processing technique for cold-rolled Al-3Mg aluminum alloys via athermally-enhanced electrical annealing',
-  a:['Yung-Hua Chen','Meng-Chun Chiu','Hsuan-Cheng Huang','Chien-Lung Liang'],j:'Materials Letters',tag:'Mater. Lett. 2024',vol:'369',pp:'136738',doi:'10.1016/j.matlet.2024.136738',
+  a:['Yung-Hua Chen','Meng-Chun Chiu','Hsuan-Cheng Huang','Chien-Lung Liang'],j:'Materials Letters',tag:'Mater. Lett. 2024',vol:'369',pp:'136738',doi:'10.1016/j.matlet.2024.136738',date:'2024-08',
   hl:'Electrical annealing at 4.0 × 10⁴ A/cm² recrystallizes cold-rolled Al-3Mg at 158.5 °C and softens it by up to 48.2%, as a lower-temperature alternative to warm forming.'}
 ];
 
@@ -569,7 +582,7 @@ const opts = [{id:'all',name:'All'}, ...CATS];
 $('filters').innerHTML = opts.map(o => `<button data-f="${o.id}" aria-pressed="${o.id==='all'}">${esc(o.name)}<sup>${o.id==='all'?PUBS.length:PUBS.filter(p=>p.c===o.id).length}</sup></button>`).join('');
 
 /* publications: first-author first, then by year desc */
-const ordered = PUBS.slice().sort((a,b) => (b.first?1:0)-(a.first?1:0) || b.y-a.y);
+const ordered = PUBS.slice().sort((a,b) => b.date.localeCompare(a.date) || (b.first?1:0)-(a.first?1:0));
 const authors = a => a.map(n => n === ME ? `<b>${esc(n)}</b>` : esc(n)).join(', ');
 const bibtex = p => {
   const f = [
@@ -584,7 +597,7 @@ const bibtex = p => {
   return `@article{${p.key},\n${f.join(',\n')}\n}`;
 };
 $('pubs').innerHTML = ordered.map((p,i) => `
-  <li class="pub" data-cat="${p.c}">
+  <li class="pub" data-cat="${p.c}" data-i="${i}">
     <div class="yr">${p.y}<span>${p.first?'First author':'Co-author'}</span></div>
     <div>
       <h3>${esc(p.t)}</h3>
@@ -601,12 +614,29 @@ $('pubs').innerHTML = ordered.map((p,i) => `
     </div>
   </li>`).join('');
 
+let curFilter = 'all', curSort = 'new';
+const SORT_LABEL = {new:'newest first', old:'oldest first', cite:'most cited first'};
+const applySort = () => {
+  const box = $('pubs');
+  const items = [...box.children];
+  const pub = li => ordered[+li.dataset.i];
+  const cites = li => CITES[pub(li).doi.toLowerCase()] ?? -1;
+  items.sort((a, b) => {
+    if (curSort === 'cite') return cites(b) - cites(a) || pub(b).date.localeCompare(pub(a).date);
+    const c = pub(a).date.localeCompare(pub(b).date);
+    return curSort === 'old' ? c : -c;
+  }).forEach(li => box.appendChild(li));
+  document.querySelectorAll('#sorts button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === curSort));
+};
 const setFilter = f => {
+  curFilter = f;
   document.querySelectorAll('#filters button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
   let n = 0;
   document.querySelectorAll('.pub').forEach(li => { const show = f==='all' || li.dataset.cat===f; li.hidden = !show; if (show) n++; });
-  $('pubmeta').textContent = f==='all' ? `Showing all ${n} articles · first-author articles first` : `Showing ${n} of ${PUBS.length} · ${catName(f)}`;
+  $('pubmeta').textContent = (f==='all' ? `Showing all ${n} articles` : `Showing ${n} of ${PUBS.length} · ${catName(f)}`) + ` · ${SORT_LABEL[curSort]}`;
 };
+$('sorts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; curSort = b.dataset.s; applySort(); setFilter(curFilter); });
+applySort();
 setFilter('all');
 
 /* citation counts: snapshot above, refreshed live from OpenAlex where the host allows it.
@@ -628,7 +658,8 @@ setFilter('all');
     const missing = dois.filter(d => !all.has(d));
     (await Promise.allSettled(missing.map(d => get(`https://api.openalex.org/works/doi:${d}?select=id,doi,cited_by_count`))))
       .forEach(r => { if (r.status === 'fulfilled') all.set(key(r.value.doi) || r.value.id, r.value.cited_by_count || 0); });
-    all.forEach((c, d) => document.querySelectorAll(`.cites[data-doi="${CSS.escape(d)}"]`).forEach(el => el.textContent = `Cited by ${c}`));
+    all.forEach((c, d) => { if (d in CITES || dois.includes(d)) CITES[d] = c; document.querySelectorAll(`.cites[data-doi="${CSS.escape(d)}"]`).forEach(el => el.textContent = `Cited by ${c}`); });
+    if (curSort === 'cite') applySort();
     const counts = [...all.values()].sort((x, y) => y - x);
     $('m-cites').textContent = counts.reduce((t, c) => t + c, 0);
     $('m-h').textContent = counts.filter((c, i) => c >= i + 1).length;
