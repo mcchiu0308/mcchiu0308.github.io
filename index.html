@@ -172,6 +172,11 @@ figure.portrait{margin:0;border:1px solid var(--border-hairline);padding:10px;ba
 .tlist i{font-family:var(--serif);font-size:18px;font-style:normal;line-height:1.35;display:block}
 .tlist .v{color:var(--ink-muted);font-size:14px;margin-top:4px}
 .tlist .award{font-size:13.5px;color:var(--accent-oxblood);white-space:nowrap;align-self:start;margin-top:3px}
+.tlist .at{list-style:none;margin:8px 0 0;padding:0;font-size:14px;color:var(--ink-muted)}
+.tlist .at li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:2px 14px;padding:5px 0;border-top:1px solid var(--border-hairline);text-align:left}
+.tlist .at li:first-child{border-top:0}
+.tlist .ad{font-family:var(--mono);font-size:12px;padding-top:1px}
+.tlist .at .award{margin-top:0}
 .tlist figure{grid-column:2/-1;margin:14px 0 4px;max-width:460px;border:1px solid var(--border-hairline);padding:8px;background:var(--bg-paper)}
 .tlist figure.lg{max-width:720px}
 .tlist figure button{display:block;width:100%;cursor:zoom-in}
@@ -240,6 +245,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
   .tlist>li{grid-template-columns:minmax(0,1fr);gap:4px}
   .tlist .award{justify-self:start}
   .tlist figure{grid-column:1}
+  .tlist .at li{grid-template-columns:64px minmax(0,1fr)}
+  .tlist .at .award{grid-column:2}
   .news li{grid-template-columns:72px minmax(0,1fr);gap:12px}
   .duties{grid-template-columns:minmax(0,1fr);gap:36px}
   .news li,.duty li{grid-template-columns:minmax(0,1fr);gap:2px}
@@ -553,11 +560,13 @@ const ORALS = [
  {d:'Nov 2023',t:'Applications of Ni and Ag metallizations at the solder/Cu interfaces in advanced high-power automobile interconnects: An electromigration study',v:'TACT International Thin Films Conference, Taipei'}
 ];
 
+/* one entry per study; a study shown at several meetings lists each one under "at" */
 const POSTERS = [
- {d:'May 2026',t:'Rapid electro-spheroidization of S50C steels: A high-efficiency route to microstructural control, softening, and corrosion improvement',v:'5th Walsin Lihwa × NTU Engineering Research Competition',award:'Merit Award'},
+ {d:'2025 – 26',t:'Rapid electro-spheroidization of S50C steels: A high-efficiency route to microstructural control, softening, and corrosion improvement',
+  at:[{d:'May 2026',v:'5th Walsin Lihwa × NTU Engineering Research Competition',award:'Merit Award'},
+      {d:'Nov 2025',v:'Materials Research Society–Taiwan Annual Meeting (MRS-T 2025), Hsinchu'},
+      {d:'Jul 2025',v:'CIE Student Engineering Paper Competition, Hsinchu',award:'First Prize'}]},
  {d:'Jan 2026',t:'Microstructural design for enhanced corrosion resistance in cold-rolled Cu-8 wt% Sn alloy via low-temperature direct-current electro-treatment',v:'Bowei Research Conference (BRC 2026), Nantou'},
- {d:'Nov 2025',t:'Effects of electro-spheroidization on mechanical and corrosion behaviors in S50C medium-carbon steels',v:'Materials Research Society–Taiwan Annual Meeting (MRS-T 2025), Hsinchu'},
- {d:'Jul 2025',t:'Effects of electro-spheroidization on mechanical and corrosion behaviors in S50C medium-carbon steels: A comparative study with conventional subcritical spheroidization annealing',v:'CIE Student Engineering Paper Competition, Hsinchu',award:'First Prize'},
  {d:'Nov 2023',t:'On the electro-recrystallization in cold-rolled pure Fe with athermally-enhanced behavior',v:'MRS-Taiwan International Conference (MRSTIC 2023), Hsinchu',award:'Excellent Poster Award'}
 ];
 
@@ -723,7 +732,8 @@ $('xp').innerHTML = XP.map(x => `
 const dutyRow = x => `<li><span class="d">${esc(x.d)}</span><div>${esc(x.t)}${x.o?`<span class="org">${esc(x.o)}</span>`:''}</div></li>`;
 $('teaching').innerHTML = TEACHING.map(dutyRow).join('');
 $('service').innerHTML = SERVICE.map(dutyRow).join('');
-const talkRow = t => `<li><span class="d">${esc(t.d)}</span><div><i>${esc(t.t)}</i><div class="v">${esc(t.v)}</div></div>${t.award?`<span class="award">${esc(t.award)}</span>`:'<span></span>'}${t.img?`<figure class="${t.lg?'lg':''}"><button type="button" data-zoom="${esc(t.img)}" data-cap="${esc(t.cap||t.v)}" aria-label="Enlarge photo: ${esc(t.cap||t.v)}"><img src="${esc(t.img)}" alt="Presenting at ${esc(t.cap||t.v)}" loading="lazy" width="1440" height="810"></button><figcaption>${esc(t.cap||t.v)}</figcaption></figure>`:''}</li>`;
+const atList = a => `<ul class="at">${a.map(x => `<li><span class="ad">${esc(x.d)}</span><span>${esc(x.v)}</span>${x.award?`<span class="award">${esc(x.award)}</span>`:'<span></span>'}</li>`).join('')}</ul>`;
+const talkRow = t => `<li><span class="d">${esc(t.d)}</span><div><i>${esc(t.t)}</i>${t.at?atList(t.at):`<div class="v">${esc(t.v)}</div>`}</div>${t.award?`<span class="award">${esc(t.award)}</span>`:'<span></span>'}${t.img?`<figure class="${t.lg?'lg':''}"><button type="button" data-zoom="${esc(t.img)}" data-cap="${esc(t.cap||t.v)}" aria-label="Enlarge photo: ${esc(t.cap||t.v)}"><img src="${esc(t.img)}" alt="Presenting at ${esc(t.cap||t.v)}" loading="lazy" width="1440" height="810"></button><figcaption>${esc(t.cap||t.v)}</figcaption></figure>`:''}</li>`;
 $('orals').innerHTML = ORALS.map(talkRow).join('');
 $('posters').innerHTML = POSTERS.map(talkRow).join('');
 const lb = $('lightbox');
