@@ -205,9 +205,13 @@ figure.portrait{margin:0;border:1px solid var(--border-hairline);padding:10px;ba
 footer{padding:36px 0 48px;font-family:var(--mono);font-size:12px;color:var(--ink-muted)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 
-/* justified body text (wide screens only; narrow columns stay ragged-right) */
+/* justified text: paragraphs at every width; on wide screens everything else too.
+   Titles and short list lines stay left on phones, where justifying them opens wide gaps. */
+.hero .statement p,.focus li,.theme p,.hl,.xp ul li,.direction .lead,.direction li,.direction .close,.methods p,.news li>span:last-child{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
+.direction li b{text-align:left;hyphens:manual;-webkit-hyphens:manual}
 @media (min-width:641px){
-  .hero .statement p,.theme p,.hl,.xp ul li,.direction .lead,.direction li span,.direction .close,.methods p,.news li>span:last-child{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
+  main{text-align:justify;text-justify:inter-word}
+  main h1,main h2{text-align:left}
 }
 /* motion */
 .rise{opacity:0;transform:translateY(8px);animation:rise .7s cubic-bezier(.2,.6,.2,1) forwards}
@@ -236,6 +240,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
   .tlist figure{grid-column:1}
   .news li{grid-template-columns:72px minmax(0,1fr);gap:12px}
   .duties{grid-template-columns:minmax(0,1fr);gap:36px}
+  .news li,.duty li{grid-template-columns:minmax(0,1fr);gap:2px}
   .sec-head{margin-bottom:28px}
   .pub{padding:24px 0}
   .pub .yr span{display:inline;margin-left:8px}
