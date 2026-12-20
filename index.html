@@ -628,7 +628,6 @@ const pubLi = (p,i) => `
       <div class="venue"><span class="tag${p.first?' first':''}">${esc(p.tag)}</span><span class="muted"><i>${esc(p.j)}</i>${p.vol?` ${esc(p.vol)}`:''}${p.pp?`, ${esc(p.pp)}`:''}</span></div>
       <div class="hl"><span class="lab">RESEARCH HIGHLIGHT</span>${esc(p.hl).replace(/&lt;(\/?)(sub|sup)&gt;/g,'<$1$2>')}</div>
       <div class="acts">
-        <a href="https://doi.org/${esc(p.doi)}">[PDF]</a>
         <a href="https://doi.org/${esc(p.doi)}">[DOI]</a>
         <span class="cites" data-doi="${esc(p.doi.toLowerCase())}">${CITES[p.doi.toLowerCase()]!=null?`Cited by ${CITES[p.doi.toLowerCase()]}`:''}</span>
         <button type="button" data-bib="${i}" aria-expanded="false" aria-controls="bib${i}">[BibTeX]</button>
