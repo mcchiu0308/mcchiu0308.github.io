@@ -172,13 +172,7 @@ figure.portrait{margin:0;border:1px solid var(--border-hairline);padding:10px;ba
 .tlist i{font-family:var(--serif);font-size:18px;font-style:normal;line-height:1.35;display:block}
 .tlist .v{color:var(--ink-muted);font-size:14px;margin-top:4px}
 .tlist .award{font-size:13.5px;color:var(--accent-oxblood);white-space:nowrap;align-self:start;margin-top:3px}
-.tlist .at{list-style:none;margin:8px 0 0;padding:0;font-size:14px;color:var(--ink-muted)}
-.tlist .at li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:2px 14px;padding:5px 0;border-top:1px solid var(--border-hairline);text-align:left}
-.tlist .at li:first-child{border-top:0}
-.tlist .ad{font-family:var(--mono);font-size:12px;padding-top:1px}
-.tlist .at .award{margin-top:0}
-.tlist figure{grid-column:2/-1;margin:14px 0 4px;max-width:460px;border:1px solid var(--border-hairline);padding:8px;background:var(--bg-paper)}
-.tlist figure.lg{max-width:720px}
+.tlist figure{grid-column:2/-1;margin:14px 0 4px;max-width:600px;border:1px solid var(--border-hairline);padding:8px;background:var(--bg-paper)}
 .tlist figure button{display:block;width:100%;cursor:zoom-in}
 .tlist figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;filter:saturate(.9)}
 .lightbox{position:fixed;inset:0;z-index:200;background:rgba(24,25,27,.88);display:grid;place-items:center;padding:24px;cursor:zoom-out}
@@ -245,9 +239,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
   .tlist>li{grid-template-columns:minmax(0,1fr);gap:4px}
   .tlist .award{justify-self:start}
   .tlist figure{grid-column:1}
-  .tlist .at li{grid-template-columns:64px minmax(0,1fr)}
-  .tlist .at .award{grid-column:2}
-  .news li{grid-template-columns:72px minmax(0,1fr);gap:12px}
+      .news li{grid-template-columns:72px minmax(0,1fr);gap:12px}
   .duties{grid-template-columns:minmax(0,1fr);gap:36px}
   .news li,.duty li{grid-template-columns:minmax(0,1fr);gap:2px}
   .sec-head{margin-bottom:28px}
@@ -384,10 +376,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
       <div class="tgroup">
         <h3 class="sub">Oral presentations</h3>
         <ol class="tlist" id="orals"></ol>
-      </div>
-      <div class="tgroup">
-        <h3 class="sub">Poster presentations</h3>
-        <ol class="tlist" id="posters"></ol>
       </div>
     </div>
   </section>
@@ -548,26 +536,16 @@ const NEWS = [
 ];
 
 const ORALS = [
- {d:'Mar 2026',t:'Electro-spheroidization effects on mechanical and corrosion properties in S50C medium-carbon steels: A comparison with conventional subcritical spheroidization',v:'155th TMS Annual Meeting & Exhibition, San Diego, CA, USA',img:'tms2026.jpg',lg:true,cap:'TMS 2026, San Diego. Phase Transformations and Microstructural Evolution session.'},
+ {d:'Mar 2026',t:'Electro-spheroidization effects on mechanical and corrosion properties in S50C medium-carbon steels: A comparison with conventional subcritical spheroidization',v:'155th TMS Annual Meeting & Exhibition, San Diego, CA, USA',img:'tms2026.jpg',cap:'TMS 2026, San Diego. Phase Transformations and Microstructural Evolution symposium.'},
  {d:'Dec 2025',t:'Comparative spheroidization of S50C medium-carbon steels by electrical and subcritical heat treatments: Microstructure-property correlations and mechanisms',v:'International Student Workshop on Materials Science and Engineering (ISWMSE 2025), online',award:'Outstanding Presentation Award'},
  {d:'Oct 2025',t:'Electromigration of FCQFN Ag-plated Cu pillar solder interconnects for high-power automotive packaging: Effects of Ni metallization on interfacial reaction and electrical performance',v:'UAAT-KOOU Advanced Semiconductor Packaging Workshop, Taipei',award:'Outstanding Presentation Award'},
  {d:'Sep 2025',t:'Electro-spheroidization effects on mechanical properties in S50C medium-carbon steels: A comparison with conventional subcritical spheroidization',v:'NTUST-MSE College Student Research Competition, Taipei',award:'Third Place'},
- {d:'Mar 2025',t:'Electro-recrystallization behavior in cold-rolled nickel-chromium alloys under direct current stressing',v:'154th TMS Annual Meeting & Exhibition, Las Vegas, NV, USA',img:'tms2025.jpg',cap:'TMS 2025, Las Vegas.'},
+ {d:'Mar 2025',t:'Electro-recrystallization behavior in cold-rolled nickel-chromium alloys under direct current stressing',v:'154th TMS Annual Meeting & Exhibition, Las Vegas, NV, USA',img:'tms2025.jpg',cap:'TMS 2025, Las Vegas. Phase Transformations and Microstructural Evolution symposium.'},
  {d:'Dec 2024',t:'Effect of electro-treatment on the annealing behavior in cold-rolled nickel-chromium alloy foils',v:'ISWMSE 2024, online',award:'Outstanding Oral Presentation Award'},
- {d:'Mar 2024',t:'Athermally-enhanced recrystallization behavior in cold-rolled pure Fe strips induced by novel electro-treatment: A comprehensive study of microstructure, texture, crystallinity, and mechanical property',v:'153rd TMS Annual Meeting & Exhibition, Orlando, FL, USA',img:'tms2024.jpg',cap:'TMS 2024, Orlando.'},
+ {d:'Mar 2024',t:'Athermally-enhanced recrystallization behavior in cold-rolled pure Fe strips induced by novel electro-treatment: A comprehensive study of microstructure, texture, crystallinity, and mechanical property',v:'153rd TMS Annual Meeting & Exhibition, Orlando, FL, USA',img:'tms2024.jpg',cap:'TMS 2024, Orlando. Phase Transformations and Microstructural Evolution symposium.'},
  {d:'Dec 2023',t:'Electro-recrystallization in cold-rolled pure Fe with athermally-enhanced characteristics',v:'ISWMSE 2023, online'},
  {d:'Dec 2023',t:'Electromigration in advanced high-power automobile interconnects with Ni and Ag metallizations at solder/Cu interfaces',v:'ISWMSE 2023, online',award:'Best Oral Presentation Award'},
  {d:'Nov 2023',t:'Applications of Ni and Ag metallizations at the solder/Cu interfaces in advanced high-power automobile interconnects: An electromigration study',v:'TACT International Thin Films Conference, Taipei'}
-];
-
-/* one entry per study; a study shown at several meetings lists each one under "at" */
-const POSTERS = [
- {d:'2025 – 26',t:'Rapid electro-spheroidization of S50C steels: A high-efficiency route to microstructural control, softening, and corrosion improvement',
-  at:[{d:'May 2026',v:'5th Walsin Lihwa × NTU Engineering Research Competition',award:'Merit Award'},
-      {d:'Nov 2025',v:'Materials Research Society–Taiwan Annual Meeting (MRS-T 2025), Hsinchu'},
-      {d:'Jul 2025',v:'CIE Student Engineering Paper Competition, Hsinchu',award:'First Prize'}]},
- {d:'Jan 2026',t:'Microstructural design for enhanced corrosion resistance in cold-rolled Cu-8 wt% Sn alloy via low-temperature direct-current electro-treatment',v:'Bowei Research Conference (BRC 2026), Nantou'},
- {d:'Nov 2023',t:'On the electro-recrystallization in cold-rolled pure Fe with athermally-enhanced behavior',v:'MRS-Taiwan International Conference (MRSTIC 2023), Hsinchu',award:'Excellent Poster Award'}
 ];
 
 const HONORS = [
@@ -732,10 +710,8 @@ $('xp').innerHTML = XP.map(x => `
 const dutyRow = x => `<li><span class="d">${esc(x.d)}</span><div>${esc(x.t)}${x.o?`<span class="org">${esc(x.o)}</span>`:''}</div></li>`;
 $('teaching').innerHTML = TEACHING.map(dutyRow).join('');
 $('service').innerHTML = SERVICE.map(dutyRow).join('');
-const atList = a => `<ul class="at">${a.map(x => `<li><span class="ad">${esc(x.d)}</span><span>${esc(x.v)}</span>${x.award?`<span class="award">${esc(x.award)}</span>`:'<span></span>'}</li>`).join('')}</ul>`;
-const talkRow = t => `<li><span class="d">${esc(t.d)}</span><div><i>${esc(t.t)}</i>${t.at?atList(t.at):`<div class="v">${esc(t.v)}</div>`}</div>${t.award?`<span class="award">${esc(t.award)}</span>`:'<span></span>'}${t.img?`<figure class="${t.lg?'lg':''}"><button type="button" data-zoom="${esc(t.img)}" data-cap="${esc(t.cap||t.v)}" aria-label="Enlarge photo: ${esc(t.cap||t.v)}"><img src="${esc(t.img)}" alt="Presenting at ${esc(t.cap||t.v)}" loading="lazy" width="1440" height="810"></button><figcaption>${esc(t.cap||t.v)}</figcaption></figure>`:''}</li>`;
+const talkRow = t => `<li><span class="d">${esc(t.d)}</span><div><i>${esc(t.t)}</i><div class="v">${esc(t.v)}</div></div>${t.award?`<span class="award">${esc(t.award)}</span>`:'<span></span>'}${t.img?`<figure><button type="button" data-zoom="${esc(t.img)}" data-cap="${esc(t.cap||t.v)}" aria-label="Enlarge photo: ${esc(t.cap||t.v)}"><img src="${esc(t.img)}" alt="Presenting at ${esc(t.cap||t.v)}" loading="lazy" width="1440" height="810"></button><figcaption>${esc(t.cap||t.v)}</figcaption></figure>`:''}</li>`;
 $('orals').innerHTML = ORALS.map(talkRow).join('');
-$('posters').innerHTML = POSTERS.map(talkRow).join('');
 const lb = $('lightbox');
 $('talks').addEventListener('click', e => { const b = e.target.closest('[data-zoom]'); if (!b) return; lb.querySelector('img').src = b.dataset.zoom; lb.querySelector('img').alt = b.dataset.cap; lb.querySelector('p').textContent = b.dataset.cap; lb.hidden = false; lb.focus(); });
 lb.addEventListener('click', () => lb.hidden = true);

@@ -17,7 +17,7 @@ Personal academic website of Meng-Chun Chiu (邱孟均) — https://mcchiu0308.g
 | `TEACHING` | 教學（一行一門課：時間、課名與角色、單位） |
 | `SERVICE` | 學術服務（審稿期刊、研討會籌辦） |
 | `ORALS` / `POSTERS` | 口頭與海報發表（`award` 填獎項，`img` 填照片檔名） |
-| `HONORS` | 精選榮譽（`top:true` 會以紅色標示；研討會的發表獎項放在 `ORALS`／`POSTERS` 的 `award`） |
+| `HONORS` | 精選榮譽（`top:true` 會以紅色標示；研討會的發表獎項放在 `ORALS` 的 `award`） |
 
 在 GitHub 上點檔案右上角的鉛筆圖示即可編輯，存檔（Commit changes）後約一分鐘網站就會更新。
 
